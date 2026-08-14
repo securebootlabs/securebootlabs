@@ -1,0 +1,101 @@
+{
+  "name": "usb-creator",
+  "productName": "BootForge",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "author": "SecureBootLabs",
+  "license": "MIT",
+  "type": "module",
+  "main": "./out/main/index.js",
+  "description": "SecureBootLabs desktop application for creating bootable USB drives.",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest --passWithNoTests",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "clean": "node -e \"require('node:fs').rmSync('out', { recursive: true, force: true })\"",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "package:win": "pnpm generate:icons && pnpm build && electron-builder --win --x64 --dir && node scripts/set-windows-icon.cjs && node scripts/generate-update-config.mjs && electron-builder --win --x64 --prepackaged release\\win-unpacked",
+    "package:win:release": "node -e \"if (!process.env.WIN_CSC_LINK || !process.env.WIN_CSC_KEY_PASSWORD) throw new Error('WIN_CSC_LINK and WIN_CSC_KEY_PASSWORD are required for a signed BootForge release.');\" && pnpm generate:icons && pnpm build && electron-builder --win --x64 --config.win.signAndEditExecutable=true --config.win.forceCodeSigning=true",
+    "package:win:publish": "node -e \"if (!process.env.GH_TOKEN || !process.env.WIN_CSC_LINK || !process.env.WIN_CSC_KEY_PASSWORD) throw new Error('GH_TOKEN, WIN_CSC_LINK, and WIN_CSC_KEY_PASSWORD are required to publish a signed BootForge update.');\" && pnpm generate:icons && pnpm build && node scripts/publish-windows.mjs",
+    "verify:signature": "powershell.exe -NoLogo -NoProfile -Command \"$signature=Get-AuthenticodeSignature -FilePath 'release\\BootForge-Setup-0.1.0-alpha.1.exe'; $signature | Select-Object Status,StatusMessage,@{Name='Subject';Expression={$_.SignerCertificate.Subject}},@{Name='Thumbprint';Expression={$_.SignerCertificate.Thumbprint}} | Format-List; if ($signature.Status -ne 'Valid') { exit 1 }\""
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.0",
+    "@electron-toolkit/utils": "^4.0.0",
+    "@securebootlabs/api": "workspace:*",
+    "electron-updater": "6.6.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "build": {
+    "appId": "com.securebootlabs.bootforge",
+    "productName": "BootForge",
+    "npmRebuild": false,
+    "directories": {
+      "output": "release"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "securebootlabs",
+        "repo": "securebootlabs",
+        "releaseType": "release"
+      }
+    ],
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources",
+        "filter": [
+          "**/*",
+          "!third-party/ventoy/ventoy-1.1.12-windows.zip",
+          "!third-party/ventoy/ventoy-1.1.12/cli_*.txt"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "signtoolOptions": {
+        "publisherName": "SecureBootLabs"
+      },
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/securebootlabs.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "BootForge-Setup-${version}.${ext}",
+      "include": "build/installer.nsh",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.2",
+    "electron": "38.1.0",
+    "electron-builder": "26.0.12",
+    "electron-vite": "^4.0.0",
+    "png-to-ico": "3.0.1",
+    "rcedit": "4.0.1",
+    "vite": "^7.3.6"
+  }
+}

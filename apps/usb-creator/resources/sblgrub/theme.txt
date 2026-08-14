@@ -1,0 +1,114 @@
+# SecureBootLabs GRUB Theme
+# Designed for GRUB 2 at 1920x1080; percentages keep the layout usable at other resolutions.
+
+desktop-image: "background.png"
+desktop-color: "#030711"
+title-text: "SECUREBOOTLABS // TRUSTED BOOT CONTROL"
+title-color: "#9aefff"
+title-font: "Unifont Regular 20"
+message-color: "#ffca72"
+message-bg-color: "#071323"
+terminal-font: "Unifont Regular 16"
+terminal-box: "terminal_*.png"
+terminal-left: "10%"
+terminal-top: "24%"
+terminal-width: "80%"
+terminal-height: "62%"
+
++ label {
+  left = 8%
+  top = 12%
+  width = 54%
+  height = 44
+  text = "BOOT TARGETS"
+  color = "#4de4ff"
+  font = "Unifont Regular 18"
+  align = "left"
+}
+
++ label {
+  left = 8%
+  top = 16%
+  width = 62%
+  height = 32
+  text = "Select a verified operating system or recovery environment"
+  color = "#94aac2"
+  font = "Unifont Regular 14"
+  align = "left"
+}
+
++ boot_menu {
+  left = 8%
+  top = 23%
+  width = 58%
+  height = 56%
+  item_font = "Unifont Regular 17"
+  item_color = "#d7e8f7"
+  selected_item_color = "#ffffff"
+  selected_item_font = "Unifont Regular 17"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 48
+  item_padding = 14
+  item_spacing = 8
+  icon_width = 32
+  icon_height = 32
+  scrollbar = true
+  scrollbar_width = 6
+  scrollbar_thumb = "scrollbar_thumb_*.png"
+  scrollbar_frame = "scrollbar_frame_*.png"
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 8%
+  top = 85%
+  width = 58%
+  height = 8
+  show_text = false
+  bar_style = "progress_bar_*.png"
+  highlight_style = "progress_highlight_*.png"
+}
+
++ label {
+  left = 8%
+  top = 88%
+  width = 58%
+  height = 28
+  text = "ENTER  boot     E  edit     C  console     ESC  return"
+  color = "#6f88a4"
+  font = "Unifont Regular 13"
+  align = "left"
+}
+
++ label {
+  left = 72%
+  top = 72%
+  width = 20%
+  height = 28
+  text = "GUARDED BOOT MODE"
+  color = "#55e6a5"
+  font = "Unifont Regular 14"
+  align = "right"
+}
+
++ label {
+  left = 72%
+  top = 76%
+  width = 20%
+  height = 52
+  text = "Verify image provenance\nbefore continuing"
+  color = "#94aac2"
+  font = "Unifont Regular 12"
+  align = "right"
+}
+
++ label {
+  left = 72%
+  top = 88%
+  width = 20%
+  height = 28
+  text = "securebootlabs.com"
+  color = "#4de4ff"
+  font = "Unifont Regular 12"
+  align = "right"
+}

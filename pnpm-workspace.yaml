@@ -1,0 +1,11 @@
+packages:
+  # Applications
+  - "apps/*"
+
+  # Workspace packages
+  - "packages/*"
+  - "packages/*/*"
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild

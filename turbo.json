@@ -1,0 +1,92 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "package.json",
+    "pnpm-lock.yaml",
+    "tsconfig.base.json",
+    ".env*"
+  ],
+  "globalEnv": [
+    "NODE_ENV",
+    "CI"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "dist/**",
+        "build/**",
+        "out/**",
+        ".vite/**",
+        ".turbo/**"
+      ]
+    },
+
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+
+    "test": {
+      "dependsOn": [
+        "^typecheck"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+
+    "test:coverage": {
+      "dependsOn": [
+        "^typecheck"
+      ],
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "eslint.config.*"
+      ]
+    },
+
+    "lint:fix": {
+      "cache": false
+    },
+
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+
+    "format": {
+      "cache": false
+    },
+
+    "format:check": {
+      "cache": false
+    },
+
+    "clean": {
+      "cache": false
+    }
+  }
+}

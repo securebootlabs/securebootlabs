@@ -1,0 +1,97 @@
+{
+  "name": "securebootlabs",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Professional platform for creating, managing, and maintaining bootable USB drives with multi-boot support and custom bootloader integration.",
+  "license": "MIT",
+  "author": {
+    "name": "SecureBootLabs"
+  },
+  "homepage": "https://github.com/securebootlabs/securebootlabs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/securebootlabs/securebootlabs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/securebootlabs/securebootlabs/issues"
+  },
+  "keywords": [
+    "securebootlabs",
+    "usb",
+    "bootable-usb",
+    "multiboot",
+    "grub",
+    "uefi",
+    "bios",
+    "iso",
+    "linux",
+    "windows",
+    "electron",
+    "react",
+    "typescript",
+    "rust"
+  ],
+  "packageManager": "pnpm@10.16.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:usb-creator": "turbo run dev --filter=usb-creator",
+
+    "build": "turbo run build",
+    "build:clean": "pnpm clean && pnpm build",
+
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "test:coverage": "turbo run test:coverage",
+
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+
+    "typecheck": "turbo run typecheck",
+
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "validate": "pnpm format:check && pnpm lint && pnpm typecheck",
+
+    "clean": "turbo run clean && pnpm store prune",
+    "rebuild": "pnpm clean && pnpm install && pnpm build",
+
+    "prepare": "husky",
+
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish",
+
+    "ci": "pnpm install --frozen-lockfile && pnpm check"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs,ts,tsx,jsx}": [
+      "eslint --fix"
+    ],
+    "*.{json,yml,yaml,md}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.6",
+    "@eslint/js": "^9.33.0",
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^24.3.0",
+    "eslint": "^9.33.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^16.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.39.1",
+    "vitest": "^3.2.4"
+  }
+}
